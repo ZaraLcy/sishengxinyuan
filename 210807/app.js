@@ -27,8 +27,22 @@
     if (!player) return; // 播放器未載入時，維持連結預設行為（開 YouTube）
     e.preventDefault();
     seek(parseInt(a.getAttribute('data-t'), 10));
-    document.getElementById('playerWrap').scrollIntoView({ block: 'nearest' });
   });
+
+  // 大播放器捲出畫面時，縮成右下角小視窗繼續播放
+  var wrap = document.getElementById('playerWrap'), slot = document.getElementById('playerSlot');
+  var dismissed = false;
+  document.getElementById('miniClose').addEventListener('click', function () { dismissed = true; wrap.classList.remove('mini'); slot.style.minHeight = ''; });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var e = es[0];
+      if (!e.isIntersecting && e.boundingClientRect.top < 0 && !dismissed) {
+        slot.style.minHeight = slot.offsetHeight + 'px'; wrap.classList.add('mini');
+      } else if (e.isIntersecting) {
+        wrap.classList.remove('mini'); slot.style.minHeight = ''; dismissed = false;
+      }
+    }, { threshold: 0 }).observe(slot);
+  }
 
   // 播放時標示目前段落
   var last = -1;
