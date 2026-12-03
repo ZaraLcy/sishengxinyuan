@@ -119,15 +119,7 @@
 <footer>
   <section class="outline" id="outline" aria-labelledby="outline-h">
     <h2 id="outline-h">課程脈絡與架構</h2>
-    <pre class="js-mermaid" id="courseChart">flowchart TD
-  A["開場複習\n暑者，少陽相火之所化"] --> B["目的：辨暑與火"]
-  B --> C["《刺志論》\n氣虛、身熱，得之傷暑"]
-  C --> D["《生氣通天論》\n汗、煩、喘、渴\n體若燔炭，汗出乃散"]
-  D --> E["暑則氣淖澤／水液分布\n全真一氣湯例"]
-  E --> F["重新排列\n季節、節氣與脈位；夾濕"]
-  F --> G["表格化\n病、脈、證、氣、治療計畫"]
-  G --> H["治療計畫\n借汗出乃散，但不是汗法"]
-</pre>
+    <a href="images/summary_infographic.jpg" target="_blank" rel="noopener"><img class="infographic" src="images/summary_infographic.jpg" alt="少陽相火：暑氣的辨識與治療計畫（課程脈絡圖解）" loading="lazy"></a>
   </section>
   <p>講者：李傳耀醫師。本頁為課程輔助整理，語音辨識＋人工依文意與原典校正，已經講者審閱，若仍有誤歡迎指正。《四聖心源》原文依<a href="https://jicheng.tw/tcm/book/%E5%9B%9B%E8%81%96%E5%BF%83%E6%BA%90/index.html" target="_blank" rel="noopener">中醫笈成</a>版本。</p>
   <p class="follow">想追蹤後續課程與中醫筆記，歡迎訂閱 <a href="https://franklee529.substack.com/" target="_blank" rel="noopener">Frank Lee 的 Substack</a>。</p>
@@ -135,33 +127,5 @@
 
 <div class="lightbox" id="lightbox" hidden><img alt=""><button type="button" aria-label="關閉">✕</button></div>
 <script src="app.js"></script>
-<script type="module">
-try {
-  const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs");
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: "base",
-    themeVariables: {
-      primaryColor: "#ffffff",
-      primaryTextColor: "#222222",
-      primaryBorderColor: "#8a4b2a",
-      lineColor: "#8a4b2a",
-      secondaryColor: "#f7f1e6",
-      tertiaryColor: "#faf8f3",
-      clusterBkg: "#faf8f3",
-      clusterBorder: "#e4dccd",
-      fontFamily: "Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif",
-      fontSize: "15px"
-    },
-    flowchart: { htmlLabels: true, curve: "basis", padding: 10, nodeSpacing: 22, rankSpacing: 30, useMaxWidth: false }
-  });
-  await mermaid.run({ querySelector: ".js-mermaid" });
-  if (location.hash === "#outline") {
-    document.getElementById("outline")?.scrollIntoView({ behavior: "instant", block: "start" });
-  }
-} catch (err) {
-  document.querySelectorAll(".js-mermaid").forEach((el) => el.classList.add("fallback"));
-}
-</script>
 </body>
 </html>
